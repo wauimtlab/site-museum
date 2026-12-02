@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Культурный гид</title>
+<meta name="theme-color" content="#1d2733">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏛️%3C/text%3E%3C/svg%3E">
+<style>
+:root{--wall:#1d2733;--wall2:#2a3646;--label:#f6f7f8;--ink:#17202b;--mute:#5d6a79;--gold:#c79a45;--line:#d5dae0;--fs:18px;color-scheme:light dark}
+*{box-sizing:border-box;margin:0}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:#e9edf2;font:1rem/1.6 Georgia,'Times New Roman',serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sans{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+header{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;position:sticky;top:0;background:var(--wall);border-bottom:1px solid var(--wall2);z-index:5}
+header .logo{font-size:1.1rem;font-weight:700;flex:1}
+nav.tabs{display:flex;gap:.25rem}
+.tab,.ibtn{background:none;border:1px solid var(--wall2);color:inherit;border-radius:999px;padding:.35rem .8rem;font-size:.8rem;cursor:pointer}
+.tab[aria-current=page]{background:var(--gold);color:#1d2733;border-color:var(--gold)}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 4rem}
+h1{font-size:1.9rem;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.lead{color:#b4bfcc;margin:.5rem 0 1.25rem}
+.search{width:100%;padding:.8rem 1rem;border-radius:.6rem;border:1px solid var(--wall2);background:var(--wall2);color:#fff;font-size:1rem}
+.search::placeholder{color:#93a0af}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0}
+.chip{border:1px solid var(--wall2);background:none;color:#cbd5e0;border-radius:999px;padding:.25rem .7rem;font-size:.8rem;cursor:pointer}
+.chip[aria-pressed=true]{background:#e9edf2;color:var(--ink)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin-top:1rem}
+.card{display:block;background:var(--label);color:var(--ink);border-radius:.25rem;overflow:hidden}
+.card .art{height:7.5rem}
+.card .t{padding:.75rem .9rem .9rem}
+.card h3{font-size:1.05rem;line-height:1.3}
+.meta{font:.8rem/1.4 system-ui,sans-serif;color:var(--mute);margin-top:.25rem}
+.art{display:flex;align-items:flex-end;padding:.6rem .8rem;color:rgba(255,255,255,.85);font-size:2.4rem;font-weight:700;line-height:1}
+.frame{border:10px solid var(--gold);box-shadow:0 0 0 2px #7a5b22,0 14px 30px rgba(0,0,0,.45);margin:1rem 0 1.5rem}
+.frame .art{height:13rem;font-size:5rem}
+.plate{background:var(--label);color:var(--ink);padding:1.1rem 1.2rem;border-radius:.2rem}
+.plate h1{font-size:1.6rem}
+.plate p{margin-top:.8rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin-top:1rem;font:.85rem/1.4 system-ui,sans-serif;border-top:1px solid var(--line);padding-top:.8rem}
+dt{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.btn{background:var(--gold);color:#1d2733;border:0;border-radius:.5rem;padding:.65rem 1rem;font:600 .9rem system-ui,sans-serif;cursor:pointer}
+.btn.alt{background:none;border:1px solid #4b596b;color:inherit}
+h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
+.rel a{display:block;padding:.6rem 0;border-bottom:1px solid var(--wall2)}
+.chat{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.msg{max-width:88%;padding:.6rem .85rem;border-radius:.7rem;font-family:system-ui,sans-serif;font-size:.92rem}
+.msg.u{align-self:flex-end;background:var(--gold);color:#1d2733}
+.msg.b{background:var(--wall2)}
+.msg a{text-decoration:underline;display:block;margin-top:.3rem}
+.ask{display:flex;gap:.5rem}
+.ask .search{flex:1}
+.url{display:flex;gap:.5rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--wall2);font:.8rem system-ui,sans-serif}
+.url code{flex:1;word-break:break-all;color:#cbd5e0}
+.note{font:.8rem/1.5 system-ui,sans-serif;color:#93a0af;margin-top:2rem}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#e9edf2;color:var(--ink);padding:.5rem 1rem;border-radius:999px;font:.85rem system-ui,sans-serif}
+.off{background:#7a5b22;color:#fff;text-align:center;font:.8rem system-ui,sans-serif;padding:.3rem}
+@media(prefers-reduced-motion:no-preference){main{animation:in .25s ease-out}@keyframes in{from{opacity:0}}}
+@media(max-width:30rem){h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<div id="off" class="off" hidden>Нет сети: сайт работает из сохранённой копии</div>
+<header>
+  <a class="logo" href="#/">🏛️ Культурный гид</a>
+  <nav class="tabs sans" aria-label="Разделы">
+    <a class="tab" href="#/" data-r="home">Экспонаты</a>
+    <a class="tab" href="#/ask" data-r="ask">Вопрос гиду</a>
+  </nav>
+  <button class="ibtn sans" id="fs" aria-label="Изменить размер шрифта">Aa</button>
+</header>
+<main id="app"></main>
+<script>
+const DATA=[{"id": "burlaki-na-volge", "name": "Бурлаки на Волге", "author": "Илья Репин", "year": 1873, "type": "картина", "epoch": "XIX век", "style": "реализм", "themes": ["труд", "река", "народ"], "museum": "Государственный Русский музей", "description": "Картина Ильи Репина о тяжёлом труде бурлаков на Волге, над которой художник работал в 1870–1873 годах. Одна из самых известных работ русского реализма."}, {"id": "chernyj-kvadrat", "name": "Чёрный квадрат", "author": "Казимир Малевич", "year": 1915, "type": "картина", "epoch": "XX век", "style": "супрематизм", "themes": ["авангард", "геометрия"], "museum": "Государственная Третьяковская галерея", "description": "Программная работа Казимира Малевича, символ русского авангарда и начала супрематизма."}, {"id": "devyatyj-val", "name": "Девятый вал", "author": "Иван Айвазовский", "year": 1850, "type": "картина", "epoch": "XIX век", "style": "романтизм", "themes": ["море", "стихия", "пейзаж"], "museum": "Государственный Русский музей", "description": "Морская картина Ивана Айвазовского о людях, переживших кораблекрушение, на рассвете после шторма. Одна из самых известных работ мастера."}, {"id": "grachi-prileteli", "name": "Грачи прилетели", "author": "Алексей Саврасов", "year": 1871, "type": "картина", "epoch": "XIX век", "style": "реализм", "themes": ["природа", "весна", "пейзаж"], "museum": "Государственная Третьяковская галерея", "description": "Пейзажная картина Алексея Саврасова, одна из самых известных работ русского реализма. На ней изображена ранняя весна в деревенском пейзаже."}, {"id": "kupanie-krasnogo-konya", "name": "Купание красного коня", "author": "Кузьма Петров-Водкин", "year": 1912, "type": "картина", "epoch": "XX век", "style": "символизм", "themes": ["символ", "природа", "юность"], "museum": "Государственная Третьяковская галерея", "description": "Картина Кузьмы Петрова-Водкина с юношей на красном коне. Одно из самых известных произведений русского символизма."}, {"id": "neizvestnaya", "name": "Неизвестная", "author": "Иван Крамской", "year": 1883, "type": "картина", "epoch": "XIX век", "style": "реализм", "themes": ["портрет", "Санкт-Петербург"], "museum": "Государственная Третьяковская галерея", "description": "Портрет молодой женщины в экипаже на фоне Санкт-Петербурга работы Ивана Крамского. Одна из самых известных работ мастера."}, {"id": "utro-v-sosnovom-lesu", "name": "Утро в сосновом лесу", "author": "Иван Шишкин, Константин Савицкий", "year": 1889, "type": "картина", "epoch": "XIX век", "style": "реализм", "themes": ["природа", "лес", "животные", "пейзаж"], "museum": "Государственная Третьяковская галерея", "description": "Лесной пейзаж Ивана Шишкина с медвежатами. Фигуры медведей написал Константин Савицкий."}, {"id": "yavlenie-hrista-narodu", "name": "Явление Христа народу", "author": "Александр Иванов", "year": 1857, "type": "картина", "epoch": "XIX век", "style": "академизм", "themes": ["религия", "история"], "museum": "Государственная Третьяковская галерея", "description": "Масштабная картина Александра Иванова на евангельский сюжет, над которой художник работал около двадцати лет (1837–1857)."}];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hue=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
+const art=e=>`<div class="art" style="background:linear-gradient(150deg,hsl(${hue(e.id)} 35% 30%),hsl(${(hue(e.id)+40)%360} 40% 18%));position:relative"><span aria-hidden="true">${esc(e.name[0])}</span><img src="img/${e.id}.jpg" alt="${esc(e.name)}" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>`;
+const byId=Object.fromEntries(DATA.map(e=>[e.id,e]));
+const hay=e=>[e.name,e.author,e.year,e.style,e.epoch,e.museum,e.type,...e.themes,e.description].join(' ').toLowerCase();
+const stem=t=>{const n=t.length,c=n>=8?3:n>=6?2:n>=4?1:0;return t.slice(0,n-c)};
+const STOP=new Set('покажи расскажи какие какой какая что как где есть про все для мне хочу можно работы работ экспонаты кто написал картина картины картину картин'.split(' '));
+function search(q,k=3){
+  const toks=(q.toLowerCase().match(/[а-яёa-z0-9]+/g)||[]).filter(t=>t.length>=3&&!STOP.has(t));
+  return DATA.map(e=>{const h=hay(e);return[toks.filter(t=>h.includes(stem(t))).length,e]})
+    .filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name)).slice(0,k).map(x=>x[1]);
+}
+function related(e,k=3){
+  const W={a:3,t:2,s:2,p:1,m:1};
+  const auth=x=>x.author.split(',').map(s=>s.trim());
+  return DATA.filter(o=>o.id!==e.id).map(o=>{
+    let s=0;
+    s+=3*auth(o).filter(a=>auth(e).includes(a)).length;
+    s+=2*o.themes.filter(t=>e.themes.includes(t)).length;
+    if(o.style===e.style)s+=2;if(o.epoch===e.epoch)s+=1;if(o.museum===e.museum)s+=1;
+    return[s,o]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].id.localeCompare(b[1].id)).slice(0,k).map(x=>x[1]);
+}
+const card=e=>`<a class="card" href="#/e/${e.id}">${art(e)}<div class="t"><h3>${esc(e.name)}</h3><div class="meta">${esc(e.author)}, ${e.year}</div></div></a>`;
+let q='',tag='';
+function home(){
+  const tags=[...new Set(DATA.flatMap(e=>[e.style,e.epoch]))];
+  app.innerHTML=`<h1>Экспонаты музея</h1><p class="lead">Приложите телефон к метке у картины или найдите работу здесь.</p>
+  <input class="search" id="q" type="search" placeholder="Название, автор, стиль, тема" value="${esc(q)}" aria-label="Поиск">
+  <div class="chips sans" id="chips">${tags.map(t=>`<button class="chip" aria-pressed="${t===tag}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <div class="grid" id="list"></div>`;
+  const draw=()=>{
+    const s=q.toLowerCase().trim();
+    const r=DATA.filter(e=>(!s||hay(e).includes(s))&&(!tag||e.style===tag||e.epoch===tag));
+    $('#list').innerHTML=r.length?r.map(card).join(''):'<p class="lead">Ничего не найдено. Попробуйте другое слово или сбросьте фильтр.</p>';
+  };
+  draw();
+  $('#q').oninput=e=>{q=e.target.value;draw()};
+  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tag=tag===b.dataset.t?'':b.dataset.t;
+    document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===tag));draw()};
+}
+let speaking=false;
+function exhibit(id){
+  const e=byId[id];
+  if(!e){app.innerHTML='<h1>Экспонат не найден</h1><p class="lead">Проверьте ссылку на метке или выберите работу из каталога.</p><a class="btn" href="#/">К каталогу</a>';return}
+  document.title=e.name+' — Культурный гид';
+  const rel=related(e);
+  app.innerHTML=`<a class="meta" href="#/" style="color:#b4bfcc">← Все экспонаты</a>
+  <div class="frame">${art(e)}</div>
+  <article class="plate"><h1>${esc(e.name)}</h1>
+    <div class="meta">${esc(e.author)}, ${e.year}</div>
+    <p>${esc(e.description)}</p>
+    <dl><dt>Тип</dt><dd>${esc(e.type)}</dd><dt>Стиль</dt><dd>${esc(e.style)}</dd><dt>Эпоха</dt><dd>${esc(e.epoch)}</dd><dt>Темы</dt><dd>${e.themes.map(esc).join(', ')}</dd><dt>Музей</dt><dd>${esc(e.museum)}</dd></dl>
+  </article>
+  <div class="row"><button class="btn" id="say">🔊 Послушать</button><button class="btn alt" id="share">Поделиться</button></div>
+  ${rel.length?`<h2>Смотрите также</h2><div class="rel">${rel.map(r=>`<a href="#/e/${r.id}">${esc(r.name)}<span class="meta"> — ${esc(r.author)}, ${r.year}</span></a>`).join('')}</div>`:''}`;
+  $('#say').onclick=()=>{
+    if(!('speechSynthesis'in window))return toast('Озвучка недоступна на этом устройстве');
+    if(speaking){speechSynthesis.cancel();speaking=false;$('#say').textContent='🔊 Послушать';return}
+    const u=new SpeechSynthesisUtterance(`${e.name}. ${e.author}, ${e.year}. ${e.description}`);u.lang='ru-RU';
+    u.onend=()=>{speaking=false;const b=$('#say');if(b)b.textContent='🔊 Послушать'};
+    speaking=true;$('#say').textContent='⏹ Остановить';speechSynthesis.speak(u);
+  };
+  $('#share').onclick=async()=>{
+    try{if(navigator.share)return await navigator.share({title:e.name,url:location.href});await navigator.clipboard.writeText(location.href);toast('Ссылка скопирована')}catch(_){}
+  };
+}
+const msgs=[];
+function ask(){
+  app.innerHTML=`<h1>Вопрос гиду</h1><p class="lead">Спросите про автора, стиль или тему, например: «что есть про море».</p>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="ask" id="f"><input class="search" id="qq" placeholder="Ваш вопрос" aria-label="Ваш вопрос" autocomplete="off"><button class="btn">Спросить</button></form>`;
+  const draw=()=>{$('#chat').innerHTML=msgs.map(m=>`<div class="msg ${m.r}">${m.h}</div>`).join('')};
+  draw();
+  $('#f').onsubmit=ev=>{
+    ev.preventDefault();const v=$('#qq').value.trim();if(!v)return;
+    msgs.push({r:'u',h:esc(v)});
+    const hits=search(v);
+    msgs.push({r:'b',h:hits.length?`Подойдут эти работы:${hits.map(e=>`<a href="#/e/${e.id}">«${esc(e.name)}», ${esc(e.author)}, ${e.year}</a>`).join('')}`:'Ничего не нашлось. Укажите автора, эпоху, стиль или тему.'});
+    draw();$('#qq').value='';scrollTo(0,document.body.scrollHeight);
+  };
+}
+function nfc(){
+  const base=location.href.split('#')[0];
+  app.innerHTML=`<h1>Ссылки для NFC-меток</h1><p class="lead">Запишите в каждую метку свою ссылку (тип записи URL/NDEF). Для этого подойдёт приложение NFC Tools.</p>
+  ${DATA.map(e=>`<div class="url"><b style="min-width:7rem">${esc(e.name)}</b><code>${base}#/e/${e.id}</code><button class="ibtn" data-u="${base}#/e/${e.id}">Копировать</button></div>`).join('')}
+  <p class="note">Адрес сайта должен быть постоянным: после записи метки его уже не изменить без перезаписи.</p>`;
+  app.onclick=e=>{const b=e.target.closest('[data-u]');if(b)navigator.clipboard.writeText(b.dataset.u).then(()=>toast('Скопировано'))};
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
+function route(){
+  speechSynthesis&&speechSynthesis.cancel();speaking=false;app.onclick=null;document.title='Культурный гид';
+  const [,r,id]=(location.hash||'#/').slice(1).split('/');
+  document.querySelectorAll('.tab').forEach(t=>t.removeAttribute('aria-current'));
+  const cur=document.querySelector(`.tab[data-r="${r==='ask'?'ask':'home'}"]`);
+  if(r!=='nfc')cur&&cur.setAttribute('aria-current','page');
+  ({e:()=>exhibit(id),ask,nfc}[r]||home)();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+let sizes=[18,21,24],si=0;
+try{si=+localStorage.getItem('fs')||0}catch(_){}
+const setFs=()=>document.documentElement.style.setProperty('--fs',sizes[si]+'px');setFs();
+$('#fs').onclick=()=>{si=(si+1)%3;setFs();try{localStorage.setItem('fs',si)}catch(_){}};
+const net=()=>$('#off').hidden=navigator.onLine;addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
